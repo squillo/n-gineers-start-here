@@ -4,7 +4,7 @@
 
 Welcome to **N Lang** — a **self-evolving** Node Language built to be the foundation for the next generation of **Machine Learning** languages and **AI modeling**. This guide will help you get started writing and deploying your own Sub-dividable N-Lang Apps (**Snapps** for short).
 
-N Lang's immutable ledger, distributed runtime, and programmable graph of nodes aren't just for building cloud and agentic software — they're the substrate that lets your types **learn, train, and improve themselves over time**, fully audited and reversible. If you’re looking for deeper technical details, check out the official [N Lang Specification](https://github.com/squillo/n). We’re excited to see what you’ll build.
+Under the hood, N Lang is a **statically typed, declarative Temporal DAG** — a directed acyclic graph with *time as a first-class dimension*. Its immutable ledger, distributed runtime, and programmable graph of nodes aren't just for building cloud and agentic software — they're the substrate that lets your types **learn, train, and improve themselves over time**, fully audited and reversible. If you’re looking for deeper technical details, check out the official [N Lang Specification](https://github.com/squillo/n). We’re excited to see what you’ll build.
 
 ---
 
@@ -13,6 +13,7 @@ N Lang's immutable ledger, distributed runtime, and programmable graph of nodes 
 - [What is N Lang?](#what-is-n-lang)
 - [What is a Node Language?](#what-is-a-node-language)
 - [What are Nodes?](#what-are-nodes)
+- [What is a Temporal DAG?](#what-is-a-temporal-dag)
 - [What type of language is N?](#what-type-of-language-is-n)
 - [What makes N unique?](#what-makes-n-unique)
 - [Is N Lang self-evolving?](#is-n-lang-self-evolving)
@@ -49,8 +50,8 @@ N Lang's immutable ledger, distributed runtime, and programmable graph of nodes 
 1. **ALWAYS Forward-Backward Compatible**  
    Data and shape changes are core features, not afterthoughts. You can evolve your data and programs without breaking older versions — crucial at massive scale.
 
-2. **Programmable Graph of Nodes**  
-   Data models imitate real life and programs are a graph of Nodes that you can split, merge, or recombine into different modules, libraries, or services.
+2. **Programmable Graph of Nodes (a Temporal DAG)**  
+   Data models imitate real life and programs are a graph of Nodes — formally a *Temporal DAG*, where time is a first-class dimension — that you can split, merge, or recombine into different modules, libraries, or services.
 
 3. **First-Class Data**  
    Data is king. Node state changes automatically trigger deterministic events, making it ideal for reactive and event-sourced apps.
@@ -93,6 +94,23 @@ A **Node Language** uses recursively linked “programmable nodes” within a se
 
 ---
 
+## What is a Temporal DAG?
+
+It's the precise structural description of what every N Lang program *is*. A **Directed Acyclic Graph (DAG)** is a graph of nodes and directed edges with no cycles. A **Temporal DAG** adds time as a first-class dimension: each node is a **fact at a specific causal moment**, edges are **causal relationships**, and the graph only ever **grows forward** — nothing is removed or modified.
+
+N Lang's immutable, append-only ledger *is* this structure: every entry is a DAG node, vector clocks define the causal edges, and no fact is ever erased. References between nodes are stored as **path values**, not structural edges — so even data that *looks* cyclic resolves to a traversal over an acyclic structure. The DAG itself can never cycle.
+
+Because time is structural rather than bolted on, you get enormous leverage for free:
+
+- **Time-travel without infrastructure** — any past state is just a traversal to a causal depth (`node@[datetime]`). No history tables, no event-log service.
+- **Auditability by construction** — every change has a causal parent; you *cannot* write a program that loses history.
+- **Distribution without coordination** — append-only + vector clocks give conflict-free merges (CRDT semantics fall out naturally).
+- **Parallelism by structure** — independent (causally unrelated) branches are detected statically and evaluated in parallel.
+
+This is the same model behind Git, blockchains, CRDTs, and event sourcing — unified into one statically typed, declarative language where the Temporal DAG is the thing you program against directly. See [The Temporal DAG Model](https://github.com/squillo/n/blob/main/N%20Language%20Spec/1.0.0/N_BOOK/3.%20Reference/0.%20Core%20Concepts/0.9%20Temporal%20DAG%20Model.md) in the specification.
+
+---
+
 ## What type of language is N?
 
 N Lang is a:
@@ -101,6 +119,7 @@ N Lang is a:
 - Declarative
 - Functional
 - Trait based
+- A **Temporal DAG** — a directed acyclic graph with time as a first-class dimension
 - Lazily initialized & evaluated distributed “tuple space” language
 
 However, we prefer to call it a **Node Language**, keeping things simple. Simple is an N Lang theme.
