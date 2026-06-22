@@ -131,7 +131,7 @@ Types opt in through the `std::evolve` trait hierarchy — `Evolvable`, `Fitness
 - Selects the best-performing variant
 - **Rolls back on regression**
 
-Because the ledger is the source of truth, every evolution step is deterministic, auditable, and reversible. See [Self-Evolution](https://github.com/squillo/n) in the specification for the full trait hierarchy and triggers.
+Because the ledger is the source of truth, every evolution step is deterministic, auditable, and reversible. See [Self-Evolution](https://github.com/squillo/n/blob/main/N%20Language%20Spec/1.0.0/N_BOOK/3.%20Reference/15.%20Self-Evolution/1.%20Overview.md) in the specification for the full trait hierarchy and triggers.
 
 ---
 
@@ -149,7 +149,7 @@ What you get natively:
 - **Distributed & federated by default** — CRDT-based gradient merge (`@>>`), sharding, and federated training reuse the runtime that already exists.
 - **Models as Snapps** — a trained model is a versioned, signed Snapp resolved like any other dependency.
 
-A complete image classifier is roughly ten lines: derive `Trainable`, write a `#[differentiable]` forward pass, then `fit` and `classify`. The spec's **Tensor and ML** section covers supervised, unsupervised, and reinforcement learning, transformers, GNNs, diffusion models, and more — all built on the same node-and-ledger substrate you use for everything else.
+A complete image classifier is roughly ten lines: derive `Trainable`, write a `#[differentiable]` forward pass, then `fit` and `classify`. The spec's [Tensor and ML](https://github.com/squillo/n/blob/main/N%20Language%20Spec/1.0.0/N_BOOK/3.%20Reference/20.%20Tensor%20and%20ML/1.%20Overview.md) section covers supervised, unsupervised, and reinforcement learning, transformers, GNNs, diffusion models, and more — all built on the same node-and-ledger substrate you use for everything else.
 
 ---
 
@@ -325,7 +325,7 @@ Three scopes are **reserved and owned by Squillo**, verified via DNS — no thir
 | `@dev::squillo` | `squillo.dev` | Squillo products — the Snapp store, registry infrastructure, enterprise tooling |
 | `@com::squillo` | `squillo.com` | Squillo commercial products and enterprise offerings |
 
-You can still keep work in Git while developing; the registry is how Snapps are shared, versioned, and resolved as dependencies.
+You can still keep work in Git while developing; the registry is how Snapps are shared, versioned, and resolved as dependencies. For the full scope grammar, verification methods, and bundle format, see [Registry and Scoping](https://github.com/squillo/n/blob/main/N%20Language%20Spec/1.0.0/N_BOOK/3.%20Reference/22.%20Publishing%20and%20Registry/1.%20Registry%20and%20Scoping.md) in the specification.
 
 ---
 
